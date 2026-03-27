@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System - Orbiting Planets</title>
+    <script src="script/aframe.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+    <!-- A-Frame Scene -->
+    <a-scene background="color: #050714" renderer="antialias: true; colorManagement: true;">
+        
+        <!-- Assets -->
+        <a-assets>
+            <img id="sun-texture" src="texture/2k_sun.jpg">
+            <img id="mercury-texture" src="texture/2k_mercury.jpg">
+            <img id="venus-texture" src="texture/2k_venus_surface.jpg">
+            <img id="earth-texture" src="texture/2k_earth_daymap.jpg">
+            <img id="moon-texture" src="texture/2k_moon.jpg">
+            <img id="mars-texture" src="texture/2k_mars.jpg">
+            <img id="jupiter-texture" src="texture/2k_jupiter.jpg">
+            <img id="saturn-texture" src="texture/2k_saturn.jpg">
+            <img id="saturn-ring-texture" src="texture/2k_saturn_ring_alpha.png">
+            <img id="uranus-texture" src="texture/2k_uranus.jpg">
+            <img id="neptune-texture" src="texture/2k_neptune.jpg">
+            <img id="stars-texture" src="texture/2k_stars.jpg">
+        </a-assets>
+        
+        <!-- Camera -->
+        <a-entity position="0 35 50" rotation="-35 0 0">
+            <a-camera look-controls="enabled: true" wasd-controls="enabled: true"></a-camera>
+        </a-entity>
+        
+        <!-- Lighting -->
+        <a-light type="ambient" color="#333"></a-light>
+        <a-light type="point" position="0 0 0" intensity="3" color="#ffaa00" distance="150" decay="1"></a-light>
+        
+        <!-- Stars Background -->
+        <a-sky src="#stars-texture" color="#FFF"></a-sky>
+        
+        <!-- ==================== SUN (Center) ==================== -->
+        <a-entity>
+            <a-sphere position="1 0 0" radius="2.5" src="texture/2k_sun.jpg"   
+ 
+  ></a-sphere>
+      
+                    
+           
+            <!-- Sun Label -->
+            <a-text value="SUN" position="0 3.8 0" align="center" color="#FFF" 
+                    width="10" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+        </a-entity>
+        
+        <!-- ==================== MERCURY ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+            <!-- Planet -->
+            <a-sphere position="7 0 0" radius="0.6" src="texture/2k_mercury.jpg"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+            </a-sphere>
+            <!-- Label - moves with planet -->
+            <a-text value="MERCURY" position="7 1.2 0" align="center" color="#FFF" 
+                    width="8" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <!-- Orbit ring -->
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="6.9" radius-outer="7" color="white" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== VENUS ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 7000; easing: linear">
+            <a-sphere position="10 0 0" radius="0.9" src="#venus-texture"
+                      animation="property: rotation; to: 0 -360 0; loop: true; dur: 15000; easing: linear">
+            </a-sphere>
+            <a-text value="VENUS" position="10 1.6 0" align="center" color="#FFF" 
+                    width="8" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="9.9" radius-outer="10" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== EARTH & MOON ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+            <!-- Earth -->
+            <a-sphere position="14 0 0" radius="1" src="#earth-texture"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+            </a-sphere>
+            <a-text value="EARTH" position="14 1.8 0" align="center" color="#4FC3F7" 
+                    width="10" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            
+            <!-- Moon orbiting Earth -->
+            <a-entity position="14 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+                <a-sphere position="1.5 0 0" radius="0.25" src="#moon-texture"></a-sphere>
+                <a-text value="MOON" position="1.5 0.6 0" align="center" color="#CCC" 
+                        width="4" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                        look-at="[camera]">
+                </a-text>
+            </a-entity>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="13.9" radius-outer="14" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== MARS ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear">
+            <a-sphere position="18 0 0" radius="0.7" src="#mars-texture" color="#c1440e"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 8500; easing: linear">
+            </a-sphere>
+            <a-text value="MARS" position="18 1.4 0" align="center" color="#FF7043" 
+                    width="8" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="17.9" radius-outer="18" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== JUPITER ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 28000; easing: linear">
+            <a-sphere position="24 0 0" radius="2.2" src="#jupiter-texture"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+            </a-sphere>
+            <a-text value="JUPITER" position="24 3.2 0" align="center" color="#D4A574" 
+                    width="12" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="23.9" radius-outer="24" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== SATURN ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 45000; easing: linear">
+            <a-entity position="31 0 0" rotation="0 0 0">
+                <!-- Saturn Planet -->
+                <a-sphere radius="1.8" src="#saturn-texture"
+                          animation="property: rotation; to: 0 360 0; loop: true; dur: 4500; easing: linear">
+                </a-sphere>
+                <!-- Saturn Rings -->
+                <a-ring radius-inner="2.4" radius-outer="4" rotation="-75 0 0" 
+                        color="#d4a574" opacity="0.7" src="#saturn-ring-texture"
+                        material="transparent: true; side: double">
+                </a-ring>
+            </a-entity>
+            <a-text value="SATURN" position="31 3 0" align="center" color="#FFE0B2" 
+                    width="10" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="30.9" radius-outer="31" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== URANUS ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 60000; easing: linear">
+            <a-sphere position="38 0 0" radius="1.2" src="#uranus-texture"
+                      animation="property: rotation; to: 0 -360 0; loop: true; dur: 7000; easing: linear">
+            </a-sphere>
+            <a-text value="URANUS" position="38 2.2 0" align="center" color="#80DEEA" 
+                    width="10" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="37.9" radius-outer="38" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== NEPTUNE ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 80000; easing: linear">
+            <a-sphere position="44 0 0" radius="1.1" src="#neptune-texture"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 6500; easing: linear">
+            </a-sphere>
+            <a-text value="NEPTUNE" position="44 2.1 0" align="center" color="#5C6BC0" 
+                    width="10" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="43.9" radius-outer="44" color="#ffffff" opacity="0.15"></a-ring>
+        </a-entity>
+        
+        <!-- ==================== PLUTO ==================== -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 120000; easing: linear">
+            <a-sphere position="50 0 0" radius="0.5" color="#d4a574"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear">
+            </a-sphere>
+            <a-text value="PLUTO" position="50 1.2 0" align="center" color="#BCAAA4" 
+                    width="6" shader="msdf" font="https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Bold.json"
+                    look-at="[camera]">
+            </a-text>
+            <a-ring position="0 0 0" rotation="-90 0 0" radius-inner="49.9" radius-outer="50" color="#ffffff" opacity="0.1"></a-ring>
+        </a-entity>
+        
+    </a-scene>
+    
+    <!-- Controls Info -->
+    <div class="controls">
+        <strong>Controls:</strong><br>
+        • Click & Drag to Look Around<br>
+        • WASD to Move Camera<br>
+        • Mouse to Explore
+    </div>
+    
+    <!-- Component to make text always face camera -->
+    <script>
+        // Register look-at component to make labels face camera
+        AFRAME.registerComponent('look-at', {
+            schema: {
+                type: 'selector'
+            },
+            tick: function () {
+                if (this.data) {
+                    this.el.object3D.lookAt(this.data.object3D.position);
+                } else {
+                    // Look at active camera
+                    var camera = this.el.sceneEl.camera;
+                    if (camera) {
+                        var vector = new THREE.Vector3();
+                        camera.getWorldPosition(vector);
+                        this.el.object3D.lookAt(vector);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
